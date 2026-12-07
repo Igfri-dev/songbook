@@ -100,6 +100,12 @@ La sincronizacion Android debe comparar `mainVersion`; si cambia, compara cada `
 
 ## Scripts utiles
 
+El build de produccion usa Webpack para permitir el fallback de SWC a WebAssembly
+en servidores con una glibc anterior a la requerida por el binario nativo de Next.js,
+como el entorno de Hostinger. Next.js descarga ese fallback si lo necesita, por lo
+que el build debe poder acceder al registro de npm. La configuracion esta en
+`next.config.mjs` para que Node.js pueda cargarla sin transpilar TypeScript.
+
 ```bash
 npm run lint
 npm run build
